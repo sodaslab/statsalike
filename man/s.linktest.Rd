@@ -13,7 +13,10 @@ s.linktest(x, nolog = FALSE)
 \item{nolog}{Do not show the iteration log of logit and probit.}
 }
 \value{
-The result of the re-estimated model.
+The estimation result of the re-estimated model, of the same class
+as \code{x} (\code{st_regress}, \code{st_logit} or \code{st_probit}), with one row per
+coefficient (\verb{_hat}, \verb{_hatsq} and the constant). It prints in Stata's
+layout.
 }
 \description{
 Re-estimates the model with the linear prediction (\verb{_hat}) and its square

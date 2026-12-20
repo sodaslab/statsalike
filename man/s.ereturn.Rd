@@ -10,7 +10,12 @@ s.ereturn(x)
 \item{x}{An estimation result of statsalike.}
 }
 \value{
-A tibble with one row (per group).
+A tibble with one row per model (one per group for grouped data,
+with the grouping variables as first columns) and one column per stored
+statistic, e.g. \code{N} (number of observations),
+\code{df_m} and \code{df_r} (model and residual degrees of freedom), \code{F} or \code{chi2}
+with its p-value \code{p}, \code{r2}, \code{rmse}, \code{ll} (log likelihood) and \code{r2_t}.
+Which columns are present depends on the estimation command.
 }
 \description{
 Returns the model statistics of the estimation commands (\code{\link[=s.regress]{s.regress()}},

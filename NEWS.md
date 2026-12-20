@@ -1,3 +1,12 @@
+# statsalike 0.2.2
+
+* The Description names the functions of the package (`s.describe()`,
+  `s.codebook()`, ...) instead of the bare command names.
+* The help pages of `s.ereturn()` and `s.linktest()` describe the returned
+  object in detail.
+* Internal: a helper of the DOCX export was renamed. No user-visible
+  changes.
+
 # statsalike 0.2.1
 
 * The name of the package was changed again, it is now statsalike. The

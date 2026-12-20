@@ -165,7 +165,12 @@ s.logit <- function(.data, y, ..., categorical = NULL, interact = NULL, base = N
 #' R-squared (`r2_t`, an addition to Stata).
 #'
 #' @param x An estimation result of statsalike.
-#' @return A tibble with one row (per group).
+#' @return A tibble with one row per model (one per group for grouped data,
+#'   with the grouping variables as first columns) and one column per stored
+#'   statistic, e.g. `N` (number of observations),
+#'   `df_m` and `df_r` (model and residual degrees of freedom), `F` or `chi2`
+#'   with its p-value `p`, `r2`, `rmse`, `ll` (log likelihood) and `r2_t`.
+#'   Which columns are present depends on the estimation command.
 #' @examples
 #' s.ereturn(s.regress(mtcars, mpg, wt, hp))
 #' @export

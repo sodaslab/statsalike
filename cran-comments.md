@@ -1,3 +1,19 @@
+## Resubmission (0.2.2)
+
+This is a resubmission after the review of statsalike 0.2.1. Changes:
+
+* The Description now names the functions of the package with parentheses
+  (s.describe(), s.codebook(), ..., s.etable(), s.export()) instead of the
+  bare command names.
+* R/render.R: the package does not change options, par() or the working
+  directory. The flagged lines called a local helper inside the DOCX export
+  that was named `par` and adds a paragraph to the Word document with
+  'officer'. It did not call graphics::par(). The helper is now named
+  `add_paragraph()` to avoid the confusion. A test that set
+  `options(width = )` now resets it with an immediate on.exit().
+* The \value sections of s.ereturn() and s.linktest() now describe the
+  structure and meaning of the result in detail.
+
 ## New submission (package name changed)
 
 This package was submitted to CRAN before under a different name (first
@@ -29,11 +45,8 @@ response to the review are kept:
   R 4.6.2, `R CMD check --as-cran` including the PDF manual.
 * win-builder, R-devel and R-release: see the results of this submission.
 * The NOTE is "New submission" and "Possibly misspelled words in
-  DESCRIPTION". The flagged words are the names of the 'Stata' commands the
-  package reproduces (anova, avplot, codebook, cprplot, estat, etable,
-  lincom, linktest, lroc, lrtest, lsens, marginsplot, mlogit, nbreg, ologit,
-  oneway, oprobit, poisson, pwcorr, tobit, ttest), the file format DOCX and
-  the company name StataCorp LLC. They are spelled correctly.
+  DESCRIPTION". The flagged words are the file format DOCX and the company
+  name StataCorp LLC. They are spelled correctly.
 
 ## Notes for the reviewer
 
@@ -46,6 +59,9 @@ response to the review are kept:
   Monte Carlo p-value. The package sets no seed. The simulation draws from
   the user's random number stream, as `stats::fisher.test()` does, and the
   documentation points to `set.seed()` for reproducible results.
+* There are no publications describing the methods of the package. It
+  reproduces the output of 'Stata' commands with standard statistical
+  methods, so no references are given in the Description.
 * Examples and tests write files only to `tempdir()`.
 * Output is printed with cat() only inside print methods.
 

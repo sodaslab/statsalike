@@ -308,7 +308,8 @@ st_write_docx <- function(parts, file) {
   bold <- officer::fp_text(font.family = "Arial", font.size = 10, bold = TRUE)
   ital <- officer::fp_text(font.family = "Arial", font.size = 9, italic = TRUE)
   cmd <- officer::fp_text(font.family = "Courier New", font.size = 11, bold = TRUE)
-  par <- function(txt, prop, top = 0) {
+  # adds one paragraph of text to the Word document with 'officer'
+  add_paragraph <- function(txt, prop, top = 0) {
     fp <- officer::fp_par(padding.top = top, padding.bottom = 2)
     doc <<- officer::body_add_fpar(doc, officer::fpar(officer::ftext(st_sanitize(txt), prop), fp_p = fp))
   }
@@ -318,7 +319,7 @@ st_write_docx <- function(parts, file) {
     pending[[length(pending) + 1L]] <<- list(text = st_sanitize(text), prop = prop, top = top, kind = kind)
   }
   flush <- function() {
-    for (q in pending) par(q$text, q$prop, q$top)
+    for (q in pending) add_paragraph(q$text, q$prop, q$top)
     pending <<- list()
   }
   for (p in parts) {
@@ -330,7 +331,7 @@ st_write_docx <- function(parts, file) {
       key = hold(paste("Key:", paste(p$items, collapse = " / ")), ital, 1, "key"),
       text = if (p$mono) {
         flush()
-        for (line in p$lines) par(line, mono)
+        for (line in p$lines) add_paragraph(line, mono)
       } else {
         for (line in p$lines) hold(line, norm, 1, "text")
       },
@@ -338,7 +339,7 @@ st_write_docx <- function(parts, file) {
         doc <- flextable::body_add_flextable(doc, st_docx_grid(p$args, pending), align = "left")
         pending <- list()
         # Word merges tables that directly follow each other
-        par("", officer::fp_text(font.size = 4))
+        add_paragraph("", officer::fp_text(font.size = 4))
       }
     )
   }

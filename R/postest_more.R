@@ -127,7 +127,10 @@ print.st_test <- function(x, ...) {
 #' @param x An estimation result of [s.regress()], [s.logit()] or
 #'   [s.probit()] (one model).
 #' @param nolog Do not show the iteration log of logit and probit.
-#' @return The result of the re-estimated model.
+#' @return The estimation result of the re-estimated model, of the same class
+#'   as `x` (`st_regress`, `st_logit` or `st_probit`), with one row per
+#'   coefficient (`_hat`, `_hatsq` and the constant). It prints in Stata's
+#'   layout.
 #' @examples
 #' s.linktest(s.regress(mtcars, mpg, wt, hp))
 #' @export

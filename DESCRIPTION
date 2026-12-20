@@ -1,16 +1,19 @@
 Package: statsalike
 Type: Package
 Title: 'Stata'-Style Tables, Summaries and Regressions for Data Frames
-Version: 0.2.1
+Version: 0.2.2
 Authors@R:
     person("Stefan", "Kirchner", email = "s.kirchner@fau.de", role = c("aut", "cre"))
-Description: Provides commands that reproduce the output of the 'Stata'
-    commands describe, codebook, summarize, tabulate (including tab1, tab2
-    and the options summarize and generate), table (in the syntax of 'Stata'
-    17 and later), pwcorr, ttest, oneway, anova, alpha, regress, logit,
-    probit, mlogit, ologit, oprobit, poisson, nbreg, tobit, margins,
-    marginsplot, predict, estat, test, lincom, contrast, lrtest, linktest,
-    lroc, lsens, avplot, cprplot and etable. The package is meant for users
+Description: Provides functions that reproduce the output of the
+    corresponding 'Stata' commands. Each function carries the name of the
+    command with the prefix s., namely s.describe(), s.codebook(),
+    s.summarize(), s.tabulate(), s.tab1(), s.tab2(), s.tabgen(), s.table()
+    (in the syntax of 'Stata' 17 and later), s.pwcorr(), s.ttest(),
+    s.oneway(), s.anova(), s.alpha(), s.regress(), s.logit(), s.probit(),
+    s.mlogit(), s.ologit(), s.oprobit(), s.poisson(), s.nbreg(), s.tobit(),
+    s.margins(), s.marginsplot(), s.predict(), s.estat(), s.test(),
+    s.lincom(), s.contrast(), s.lrtest(), s.linktest(), s.lroc(), s.lsens(),
+    s.avplot(), s.cprplot() and s.etable(). The package is meant for users
     who move from 'Stata' to R or work with both and want familiar
     descriptive tables and routines without combining several packages. All
     functions that analyze data take a data frame as their first argument,
@@ -19,8 +22,8 @@ Description: Provides commands that reproduce the output of the 'Stata'
     frequency, analytic, importance and sampling weights, robust and
     cluster-robust standard errors, and value and variable labels from
     'haven'. Results are 'tibble' data frames that print in the layout of
-    'Stata' output and can be exported to HTML and 'Word' (DOCX) files. The
-    commands are an independent implementation in R that uses no 'Stata'
+    'Stata' output and can be exported to HTML and 'Word' (DOCX) files with
+    s.export(). The functions are an independent implementation in R that uses no 'Stata'
     code. Their output was compared automatically with that of 'Stata' 15.1.
     'Stata' is a registered trademark of StataCorp LLC. This package is not
     affiliated with or endorsed by StataCorp.

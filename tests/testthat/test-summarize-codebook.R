@@ -81,10 +81,13 @@ test_that("codebook output fits the console width", {
     id = 1e15 + (1:74) * 1e9
   )
   for (w in c(60, 80)) {
-    old <- options(width = w)
-    out <- suppressWarnings(capture.output(print(s.codebook(d))))
-    out_c <- suppressWarnings(capture.output(print(s.codebook(d, compact = TRUE))))
-    options(old)
+    print_at <- function(...) {
+      old <- options(width = w)
+      on.exit(options(old))
+      suppressWarnings(capture.output(print(s.codebook(d, ...))))
+    }
+    out <- print_at()
+    out_c <- print_at(compact = TRUE)
     expect_lte(max(statsalike:::st_width(out)), max(w, 79))
     expect_lte(max(statsalike:::st_width(out_c)), w)
   }
