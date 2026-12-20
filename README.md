@@ -1,5 +1,7 @@
 # statsalike
 
+**Current version: 0.2.2** (20 December 2026), see the [release notes](https://github.com/SODASLab/statsalike/releases/latest) and [NEWS](https://github.com/SODASLab/statsalike/blob/main/NEWS.md).
+
 statsalike provides R commands for describing data (`describe`, `codebook`, `summarize`, `tabulate`, `table`, `pwcorr`), simple tests (`ttest`, `oneway`, `anova`, `alpha`), regression models (`regress`, `logit`, `probit`, `mlogit`, `ologit`, `oprobit`, `poisson`, `nbreg`, `tobit`), postestimation (`margins`, `predict`, `estat`, `test`, `lincom` and others) and regression tables (`etable`), in a tidyverse-friendly way. The commands and their output follow the corresponding commands of Stata®.
 
 > Stata is a registered trademark of StataCorp LLC. statsalike is an independent implementation in R. It is not affiliated with, endorsed by or sponsored by StataCorp and contains no Stata code.
